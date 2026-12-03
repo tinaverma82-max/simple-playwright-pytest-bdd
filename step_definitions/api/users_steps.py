@@ -11,9 +11,9 @@ from src.api.api_lib import ApiLib
 
 @when(parsers.re(r'^I create a user named "(?P<name>[^"]+)" with email "(?P<email>[^"]+)"$'), target_fixture="response")
 def create_user(api: ApiLib, name: str, email: str) -> APIResponse:
-    return api.users.create(name=name, email=email, username=name.lower().replace(" ", "."))
+    return api.users.create_user(name=name, email=email)
 
 
 @when(parsers.re(r"^I request the user with id (?P<user_id>\d+)$"), target_fixture="response")
 def get_user(api: ApiLib, user_id: str) -> APIResponse:
-    return api.users.get(int(user_id))
+    return api.users.get_user(int(user_id))

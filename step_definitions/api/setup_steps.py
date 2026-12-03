@@ -11,6 +11,6 @@ from src.api.models.user import User
 
 @given(parsers.re(r'^I set-up a user as "(?P<username>[^"]+)"$'), target_fixture="user")
 def set_up_user(api: ApiLib, username: str) -> User:
-    response = api.users.create(name=username, email=f"{username}@example.com", username=username)
+    response = api.users.create_user(name=username)
     assert response.status == 201, f"User setup failed: {response.status} {response.text()}"
     return User.from_json(response.json())

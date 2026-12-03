@@ -12,9 +12,10 @@ Python 3.10+ · pytest · pytest-bdd · Playwright sync API (browser and `APIReq
 |---|---|---|
 | **Feature** | Behavior in business language | Selectors, technical jargon |
 | **Step def (UI)** | Translate Gherkin → call one UI action method: `world.<action>.<method>()` | Selectors, Playwright calls, business logic |
-| **Step def (API precondition)** | `I set-up …` → call `api.<resource>.<method>()`, assert the exact HTTP status, return data via `target_fixture` | UI interactions, `page` calls, business logic |
-| **Step def (API test)** | `When` calls `api.<resource>.<method>()` and returns the response via `target_fixture="response"`; `Then` asserts on `response` | Raw HTTP, hardcoded paths, business logic |
-| **API resource** (`src/api/resources/`) | Own endpoint paths and payload shapes for one resource | Assertions, knowledge of scenarios |
+| **Step def (API precondition)** | `I set-up …` → call `api.<area>.<action>()`, assert the exact HTTP status, return data via `target_fixture` | UI interactions, `page` calls, business logic |
+| **Step def (API test)** | `When` calls `api.<area>.<action>()` and returns the response via `target_fixture="response"`; `Then` asserts on `response` | Raw HTTP, hardcoded paths, business logic |
+| **API action** (`src/api/actions/`) | Build request bodies (required fields, defaults, overrides, test data) and compose multi-call flows | Paths, raw HTTP, assertions |
+| **API request** (`src/api/requests/`) | HTTP method and path per endpoint; takes a ready-made body | Building bodies, defaults, assertions |
 | **API model** (`src/api/models/`) | Response contracts: required fields and types, checked in `from_json()` | HTTP calls |
 | **Action** | Orchestrate flows through the Page | Defining selectors, raw `page.locator(...)` |
 | **Page** | Own selectors, create Controls, page-level lookups | Orchestration, navigation flows |

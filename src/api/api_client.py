@@ -1,6 +1,6 @@
 """Thin HTTP client over Playwright's APIRequestContext.
 
-Resources (src/api/resources) call this; step definitions never do.
+Request classes (src/api/requests) call this; step definitions never do.
 Using Playwright for HTTP means UI and API tests share one dependency and one
 tracing/reporting story, and API tests run without launching a browser.
 """

@@ -39,7 +39,7 @@ A JSON test report is written to `reports/report.json`.
 | `src/actions/` | Orchestrate flows through a Page |
 | `src/pages/` | Own selectors and create Controls |
 | `src/controls/` | Element wrappers; `BaseControl(ABC)` is the abstract base, `self._locator` the internal locator |
-| `src/api/` | API layer: `ApiLib` (what steps call) → resources (own endpoint paths) → `ApiClient` (Playwright `APIRequestContext`) |
+| `src/api/` | API layer: `ApiLib` (what steps call) → actions (build bodies) → requests (method + path) → `ApiClient` (Playwright `APIRequestContext`) |
 | `src/api/models/` | Response contracts: `User.from_json()` checks required fields and types |
 | `requirements/requirements.csv` | Requirement IDs and descriptions |
 | `tools/traceability.py` | Builds the requirement → scenario → result matrix |
@@ -53,6 +53,15 @@ API tests run against [JSONPlaceholder](https://jsonplaceholder.typicode.com), a
 
 - `I set-up …` precondition steps create data through the API, assert the exact status code (for example `201`), and pass the created object to later steps with `target_fixture`.
 - `When` steps return the response with `target_fixture="response"`; `Then` steps ask for `response` and assert on it.
+- Actions build request bodies; request classes only know the method and path. A payload change touches the action, never the request class or the steps:
+
+  | API class | Job | UI equivalent |
+  |---|---|---|
+  | `ApiLib` (`api.users`) | What steps call | `World` |
+  | `UsersActions` | Builds bodies: defaults, overrides, test data | Action |
+  | `UsersRequest` | Method and path for each endpoint | Page |
+  | `ApiClient` | Sends the request through Playwright | Control |
+
 - Contract checks: `User.from_json()` fails with a message naming any missing field or wrong type.
 - API steps use the `api` fixture, not `world`, so API-only scenarios never launch a browser.
 
