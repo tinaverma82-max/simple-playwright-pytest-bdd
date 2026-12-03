@@ -1,7 +1,4 @@
-"""Shared base for simple UI controls.
-
-TS equivalent: src/controls/BaseControl.ts
-"""
+"""Shared base for simple UI controls."""
 from abc import ABC
 
 from playwright.sync_api import Locator, Page
@@ -10,7 +7,7 @@ from playwright.sync_api import Locator, Page
 class BaseControl(ABC):
     """Wraps a Playwright Locator. The Page owns the selector and passes it in.
 
-    Inheriting from ABC marks this class as abstract, like `abstract class` in TS:
+    Inheriting from ABC marks this class as abstract:
     tests create a Textfield, Button or Checkbox, never a BaseControl directly.
     """
 
@@ -23,7 +20,7 @@ class BaseControl(ABC):
         return self._locator.is_visible()
 
     def is_displayed(self) -> bool:
-        # Kept for parity with the TS version, where it duplicates is_visible().
+        # Alias of is_visible().
         return self.is_visible()
 
     def is_enabled(self) -> bool:

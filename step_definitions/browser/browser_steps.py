@@ -1,4 +1,4 @@
-"""TS equivalent: step-definitions/browser/browser.steps.ts"""
+"""Browser navigation steps."""
 from pytest_bdd import given, parsers
 
 from setup.world import World

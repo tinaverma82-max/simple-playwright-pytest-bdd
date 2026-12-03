@@ -1,9 +1,6 @@
 """Page-level navigation helper.
 
-TS equivalent: src/controls/Browser.ts
-
-Note: this is NOT Playwright's Browser class. The name clash exists in the TS repo too;
-where both are needed (setup/hooks.py), Playwright's class is imported as PlaywrightBrowser.
+Note: this is NOT Playwright's Browser class. Where both are needed (setup/hooks.py), Playwright's class is imported as PlaywrightBrowser.
 """
 from playwright.sync_api import Page
 

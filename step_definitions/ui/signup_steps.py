@@ -1,4 +1,4 @@
-"""TS equivalent: step-definitions/ui/signup.steps.ts
+"""Sign-up UI steps.
 
 pytest-bdd passes regex captures to the function by NAME, so each capture group
 is named with (?P<name>...) and matches a parameter of the same name.

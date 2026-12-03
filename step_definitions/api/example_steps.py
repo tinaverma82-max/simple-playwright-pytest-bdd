@@ -1,6 +1,6 @@
-"""TS equivalent: step-definitions/api/example.steps.ts
+"""Example API set-up steps.
 
-Still a stub, as in the TS repo. The real version should call an API lib
+Still a stub. The real version should call an API lib
 (for example world.api.users.create(...)) and assert the HTTP status code here.
 """
 from pytest_bdd import given, parsers

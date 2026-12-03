@@ -1,4 +1,4 @@
-"""TS equivalent: src/controls/Textfield.ts"""
+"""Text field control."""
 from src.controls.base_control import BaseControl
 
 

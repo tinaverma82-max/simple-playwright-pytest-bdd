@@ -1,7 +1,4 @@
-"""The only place selectors live for the sign-up page.
-
-TS equivalent: src/pages/signup_page.ts
-"""
+"""The only place selectors live for the sign-up page."""
 from playwright.sync_api import Page
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 

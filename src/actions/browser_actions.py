@@ -1,4 +1,4 @@
-"""TS equivalent: src/actions/browser_actions.ts"""
+"""Browser navigation actions."""
 from playwright.sync_api import Page
 
 from src.controls.browser import Browser

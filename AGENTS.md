@@ -1,7 +1,6 @@
 # AGENTS.md
 
 Guidance for any agent (Copilot, Claude, Cursor, etc.) contributing to this repo.
-This is the Python port of `simple-ts-test-automation-framework`; the architecture rules are the same.
 
 ## Stack
 
@@ -21,7 +20,7 @@ Python 3.10+ · pytest · pytest-bdd · Playwright sync API. Run with `pytest`.
 
 ## Step-definition rules (hard)
 
-1. Use `parsers.re(r"^...$")` with **named** groups: `(?P<name>[^"]+)`. No Cucumber expressions.
+1. Use `parsers.re(r"^...$")` with **named** groups: `(?P<name>[^"]+)`. No other parser types.
 2. **≤ 5 lines per body.**
 3. No selectors, no `page.locator(...)`, no raw HTTP in step files.
 4. UI steps assert `True`/`False` only: `assert world.signup.is_x() is True`.

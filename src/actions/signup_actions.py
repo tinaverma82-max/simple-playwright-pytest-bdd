@@ -1,7 +1,4 @@
-"""Sign-up flow. Builds its Page object and exposes flow methods to step definitions.
-
-TS equivalent: src/actions/signup_actions.ts
-"""
+"""Sign-up flow. Builds its Page object and exposes flow methods to step definitions."""
 from playwright.sync_api import Page
 
 from src.pages.signup_page import SignupPage

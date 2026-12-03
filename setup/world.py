@@ -1,9 +1,6 @@
 """Per-scenario container for the browser objects and action classes.
 
-TS equivalent: setup/world.ts
-
-Cucumber creates a World for each scenario and steps reach it through `this`.
-pytest has no `this`: the `world` fixture in setup/hooks.py builds one of these
+The `world` fixture in setup/hooks.py builds one of these
 per scenario, and each step definition asks for it by naming a `world` parameter.
 
 To add a new action class, edit only this file:

@@ -1,4 +1,4 @@
-"""TS equivalent: src/controls/Button.ts"""
+"""Button control."""
 from src.controls.base_control import BaseControl
 
 

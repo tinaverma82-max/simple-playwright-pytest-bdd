@@ -1,4 +1,4 @@
-"""TS equivalent: src/controls/Checkbox.ts"""
+"""Checkbox control."""
 from src.controls.base_control import BaseControl
 
 

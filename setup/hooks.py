@@ -1,14 +1,9 @@
 """Browser lifecycle, written as pytest fixtures.
 
-TS equivalent: setup/hooks.ts
+  `browser` fixture: launched once per run (scope="session"), closed after `yield`.
+  `world` fixture:   built once per scenario (default scope), torn down after `yield`.
 
-  TS hook        -> pytest fixture here
-  BeforeAll      -> `browser` fixture, code before `yield`  (scope="session": once per run)
-  AfterAll       -> `browser` fixture, code after `yield`
-  Before         -> `world` fixture, code before `yield`    (default scope: once per scenario)
-  After          -> `world` fixture, code after `yield`
-
-Code after `yield` always runs, even if the scenario fails, like an After hook.
+Code after `yield` always runs, even if the scenario fails.
 """
 import os
 from collections.abc import Iterator
@@ -19,7 +14,7 @@ from playwright.sync_api import Playwright, sync_playwright
 
 from setup.world import World
 
-DEFAULT_TIMEOUT_MS = 60 * 1000  # TS: setDefaultTimeout(60 * 1000)
+DEFAULT_TIMEOUT_MS = 60 * 1000
 
 
 @pytest.fixture(scope="session")
@@ -30,7 +25,7 @@ def playwright_instance() -> Iterator[Playwright]:
 
 @pytest.fixture(scope="session")
 def browser(playwright_instance: Playwright) -> Iterator[PlaywrightBrowser]:
-    # TS runs headed (headless: false). Set HEADLESS=true for CI.
+    # Runs headed by default. Set HEADLESS=true for CI.
     headless = os.getenv("HEADLESS", "false").lower() == "true"
     browser = playwright_instance.chromium.launch(headless=headless)
     yield browser
