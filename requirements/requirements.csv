@@ -1,0 +1,5 @@
+id,description
+REQ-SIGNUP-001,The sign-up form shows an inline error when the password is invalid
+REQ-SIGNUP-002,The sign-up form requires the user to accept the terms and conditions
+REQ-USERS-001,Creating a user through the API returns 201 and a user that matches the contract
+REQ-USERS-002,Getting an existing user through the API returns 200 and a user that matches the contract
