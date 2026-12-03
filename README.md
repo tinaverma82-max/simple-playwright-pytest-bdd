@@ -5,6 +5,10 @@
 A layered BDD test automation framework for UI and API tests: Gherkin features, step definitions, actions, pages and controls, with requirements traceability and CI.
 Stack: **Python 3.10+ · pytest · pytest-bdd · Playwright (sync API)**.
 
+## Background
+
+This architecture follows the layered pattern Henrry Salinas designed at Synack, which I adopted and scaled for the test automation frameworks at Abbott. His public TypeScript reference implementation is [simple-ts-test-automation-framework](https://github.com/HenrrySalinasJala/simple-ts-test-automation-framework). This repo is my Python implementation: it replaces the Cucumber World and hooks with pytest fixtures and adds API automation, requirements traceability and CI.
+
 ## Setup and run
 
 ```bash
