@@ -1,6 +1,8 @@
 # simple-py-test-automation-framework
 
-A layered BDD test automation framework: Gherkin features, step definitions, actions, pages and controls.
+[![tests](https://github.com/tinaverma82-max/simple-playwright-pytest-bdd/actions/workflows/tests.yml/badge.svg)](https://github.com/tinaverma82-max/simple-playwright-pytest-bdd/actions/workflows/tests.yml)
+
+A layered BDD test automation framework for UI and API tests: Gherkin features, step definitions, actions, pages and controls, with requirements traceability and CI.
 Stack: **Python 3.10+ · pytest · pytest-bdd · Playwright (sync API)**.
 
 ## Setup and run
@@ -13,7 +15,9 @@ playwright install chromium
 
 pytest                             # headed
 HEADLESS=true pytest               # headless, for CI
+pytest -m api                      # API tests only (no browser needed)
 pytest -k password                 # run scenarios whose name matches "password"
+API_BASE_URL=https://... pytest    # point API tests at another environment
 ```
 
 A JSON test report is written to `reports/report.json`.
@@ -31,8 +35,33 @@ A JSON test report is written to `reports/report.json`.
 | `src/actions/` | Orchestrate flows through a Page |
 | `src/pages/` | Own selectors and create Controls |
 | `src/controls/` | Element wrappers; `BaseControl(ABC)` is the abstract base, `self._locator` the internal locator |
+| `src/api/` | API layer: `ApiLib` (what steps call) → resources (own endpoint paths) → `ApiClient` (Playwright `APIRequestContext`) |
+| `src/api/models/` | Response contracts: `User.from_json()` checks required fields and types |
+| `requirements/requirements.csv` | Requirement IDs and descriptions |
+| `tools/traceability.py` | Builds the requirement → scenario → result matrix |
+| `.github/workflows/tests.yml` | CI: runs the suite headless, publishes the traceability matrix, uploads the report |
 
 Assertions use plain `assert x is True`; pytest prints the values on failure. Waits catch the specific `PlaywrightTimeoutError`, not everything.
+
+## API tests
+
+API tests run against [JSONPlaceholder](https://jsonplaceholder.typicode.com), a public demo API, by default. It accepts writes and returns realistic status codes but doesn't store data.
+
+- `I set-up …` precondition steps create data through the API, assert the exact status code (for example `201`), and pass the created object to later steps with `target_fixture`.
+- `When` steps return the response with `target_fixture="response"`; `Then` steps ask for `response` and assert on it.
+- Contract checks: `User.from_json()` fails with a message naming any missing field or wrong type.
+- API steps use the `api` fixture, not `world`, so API-only scenarios never launch a browser.
+
+## Requirements traceability
+
+Each scenario is tagged with the requirement it covers (`@REQ-SIGNUP-001`). After a run:
+
+```bash
+python tools/traceability.py            # requirement -> scenario -> result matrix
+python tools/traceability.py --strict   # exit 1 if a requirement has no test
+```
+
+`REQ-SIGNUP-002` intentionally has no test, to show how a coverage gap is reported. In CI, the matrix is published to the job summary.
 
 ## Python concepts this repo teaches
 
@@ -51,4 +80,5 @@ Assertions use plain `assert x is True`; pytest prints the values on failure. Wa
 4. Wire it into `setup/world.py`: import it, declare the field, create it in `init_support_actions()`.
 5. Write step definitions in the right `step_definitions/` subfolder, and add the module to `pytest_plugins` in `conftest.py`.
 6. If it's a new feature file, add `tests/test_<area>.py` with `scenarios("<area>.feature")`.
-7. Run `pytest`.
+7. Tag the scenario with its requirement ID and add the ID to `requirements/requirements.csv`.
+8. Run `pytest`.
