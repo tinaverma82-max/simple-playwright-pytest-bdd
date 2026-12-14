@@ -9,5 +9,5 @@ pytest_plugins = [
     "step_definitions.api.users_steps",
     "step_definitions.api.response_steps",
     "step_definitions.browser.browser_steps",
-    "step_definitions.ui.signup_steps",
+    "step_definitions.ui.login_steps",
 ]

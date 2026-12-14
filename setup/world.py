@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from playwright.sync_api import Browser, BrowserContext, Page
 
 from src.actions.browser_actions import BrowserActions
-from src.actions.signup_actions import SignupActions
+from src.actions.login_actions import LoginActions
 
 
 @dataclass
@@ -23,8 +23,8 @@ class World:
     page: Page
     # field(init=False): not a constructor argument; set in init_support_actions().
     browser_actions: BrowserActions = field(init=False)
-    signup: SignupActions = field(init=False)
+    login: LoginActions = field(init=False)
 
     def init_support_actions(self, page: Page) -> None:
         self.browser_actions = BrowserActions(page)
-        self.signup = SignupActions(page)
+        self.login = LoginActions(page)

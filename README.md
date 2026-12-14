@@ -32,7 +32,7 @@ A JSON test report is written to `reports/report.json`.
 |---|---|
 | `features/` | Gherkin `.feature` files describing behavior in business language |
 | `pytest.ini` + `conftest.py` | Config lives in `pytest.ini`; `conftest.py` loads hooks and step modules |
-| `tests/test_signup.py` | pytest only collects `test_*.py`, so `scenarios("signup.feature")` turns each scenario into a test |
+| `tests/test_login.py` | pytest only collects `test_*.py`, so `scenarios("login.feature")` turns each scenario into a test |
 | `setup/world.py` | A `@dataclass` holding the page and the action objects for one scenario |
 | `setup/hooks.py` | Fixtures: `browser` (session scope) and `world` (per scenario); teardown goes after `yield` |
 | `step_definitions/` | Steps receive `world` as a parameter, injected by pytest; regex captures are passed **by name** (`(?P<name>...)`) |
@@ -67,14 +67,14 @@ API tests run against [JSONPlaceholder](https://jsonplaceholder.typicode.com), a
 
 ## Requirements traceability
 
-Each scenario is tagged with the requirement it covers (`@REQ-SIGNUP-001`). After a run:
+Each scenario is tagged with the requirement it covers (`@REQ-LOGIN-001`). After a run:
 
 ```bash
 python tools/traceability.py            # requirement -> scenario -> result matrix
 python tools/traceability.py --strict   # exit 1 if a requirement has no test
 ```
 
-`REQ-SIGNUP-002` intentionally has no test, to show how a coverage gap is reported. In CI, the matrix is published to the job summary.
+`REQ-LOGIN-002` intentionally has no test, to show how a coverage gap is reported. In CI, the matrix is published to the job summary.
 
 ## Python concepts this repo teaches
 

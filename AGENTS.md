@@ -27,7 +27,7 @@ Python 3.10+ · pytest · pytest-bdd · Playwright sync API (browser and `APIReq
 1. Use `parsers.re(r"^...$")` with **named** groups: `(?P<name>[^"]+)`. No other parser types.
 2. **≤ 5 lines per body.**
 3. No selectors, no `page.locator(...)`, no raw HTTP in step files.
-4. UI steps assert `True`/`False` only: `assert world.signup.is_x() is True`.
+4. UI steps assert `True`/`False` only: `assert world.login.is_x() is True`.
 5. API precondition steps start with `I set-up …` and assert an explicit status code (`201`, `200`, `204`), never `< 400`.
 6. Every new step module must be listed in `pytest_plugins` in `conftest.py`.
 7. API steps ask for the `api` fixture, not `world`, so API-only scenarios never launch a browser.
