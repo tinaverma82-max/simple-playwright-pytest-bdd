@@ -2,6 +2,8 @@
 
   `browser` fixture: launched once per run (scope="session"), closed after `yield`.
   `world` fixture:   built once per scenario (default scope), torn down after `yield`.
+  `api` fixture:     an API client per scenario; it doesn't depend on `browser`, so
+                     a scenario that only asks for `api` never launches Chromium.
 
 Code after `yield` always runs, even if the scenario fails.
 """
@@ -10,11 +12,13 @@ from collections.abc import Iterator
 
 import pytest
 from playwright.sync_api import Browser as PlaywrightBrowser
-from playwright.sync_api import Playwright, sync_playwright
+from playwright.sync_api import APIRequestContext, Playwright, sync_playwright
 
 from setup.world import World
+from src.api.api_lib import ApiLib
 
 DEFAULT_TIMEOUT_MS = 60 * 1000
+API_BASE_URL = os.getenv("API_BASE_URL", "https://jsonplaceholder.typicode.com")
 
 
 @pytest.fixture(scope="session")
@@ -45,3 +49,19 @@ def world(browser: PlaywrightBrowser) -> Iterator[World]:
 
     page.close()
     context.close()
+
+
+@pytest.fixture(scope="session")
+def api_request_context(playwright_instance: Playwright) -> Iterator[APIRequestContext]:
+    request = playwright_instance.request.new_context(
+        base_url=API_BASE_URL,
+        extra_http_headers={"Accept": "application/json"},
+        timeout=DEFAULT_TIMEOUT_MS,
+    )
+    yield request
+    request.dispose()
+
+
+@pytest.fixture
+def api(api_request_context: APIRequestContext) -> ApiLib:
+    return ApiLib(api_request_context)

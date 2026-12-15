@@ -1,0 +1,5 @@
+id,description
+REQ-LOGIN-001,Logging in with a wrong password shows an invalid-password error
+REQ-LOGIN-002,Logging in with valid credentials opens the secure area
+REQ-USERS-001,Creating a user through the API returns 201 and a user that matches the contract
+REQ-USERS-002,Getting an existing user through the API returns 200 and a user that matches the contract
