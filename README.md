@@ -7,7 +7,7 @@ Stack: **Python 3.10+ · pytest · pytest-bdd · Playwright (sync API)**.
 
 ## Background
 
-This architecture follows the layered pattern Henrry Salinas designed at Synack, which I adopted and scaled for the test automation frameworks at Abbott. His public TypeScript reference implementation is [simple-ts-test-automation-framework](https://github.com/HenrrySalinasJala/simple-ts-test-automation-framework). This repo is my Python implementation: it replaces the Cucumber World and hooks with pytest fixtures and adds API automation, requirements traceability and CI.
+This is my Python implementation of a layered test automation architecture. It uses pytest fixtures in place of the Cucumber World and hooks, and includes API automation, requirements traceability and CI.
 
 ## Setup and run
 
